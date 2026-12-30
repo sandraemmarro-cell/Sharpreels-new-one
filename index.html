@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SharpReels</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#000;color:#fff;padding-bottom:75px}
+header{position:sticky;top:0;background:#000;padding:14px;border-bottom:1px solid #d4af37;display:flex;justify-content:space-between;z-index:9}
+.logo{color:#d4af37;font-size:26px;font-weight:900}.gold{color:#d4af37}.page{display:none;padding:15px}.page.active{display:block}
+.card{background:#111;border:1px solid #d4af37;border-radius:16px;padding:15px;margin:12px 0}
+button{background:#d4af37;color:#000;border:0;padding:12px 16px;border-radius:12px;font-weight:bold;width:100%;margin-top:10px}
+.reel{height:65vh;border-radius:20px;background:linear-gradient(#333,#000);display:flex;align-items:end;padding:20px;border:1px solid #d4af37}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.price{color:#d4af37;font-weight:bold}
+nav{position:fixed;bottom:0;left:0;right:0;background:#000;border-top:1px solid #d4af37;display:flex;justify-content:space-around;padding:12px 0}
+nav span{font-size:12px;text-align:center;cursor:pointer}input{width:100%;padding:13px;border-radius:12px;border:1px solid #d4af37;background:#111;color:#fff}
+</style></head><body>
+<header><div class="logo">▶ SharpReels</div><div>👑 Premium</div></header>
+
+<section id="home" class="page active"><h2>For You 🔥</h2><div class="reel"><div><h2>@SharpCreator</h2><p>Watch • Earn • Business Zone</p><p>❤️ Like &nbsp; 💬 Comment &nbsp; ↗ Share &nbsp; 🎁 Gift</p></div></div><button onclick="earn(10)">Watch & Earn +10 Points</button></section>
+
+<section id="market" class="page"><h2>Market 🛍️</h2><input placeholder="Search Fashion, Phones, Beauty..."><div class="grid">
+<div class="card">👟<h3>Sneakers</h3><p class="price">₦45,000 / $30</p><button onclick="buy()">Buy Now</button><button onclick="msg()">Message Seller</button></div>
+<div class="card">📱<h3>Phone</h3><p class="price">₦180,000 / $120</p><button onclick="buy()">Buy Now</button><button onclick="msg()">Message Seller</button></div>
+<div class="card">👗<h3>Fashion</h3><p class="price">₦25,000 / $17</p><button onclick="buy()">Buy Now</button><button onclick="msg()">Message Seller</button></div>
+<div class="card">💄<h3>Beauty</h3><p class="price">₦12,000 / $8</p><button onclick="buy()">Buy Now</button><button onclick="msg()">Message Seller</button></div></div></section>
+
+<section id="earn" class="page"><h2>Earn 💰</h2><div class="card"><h3>Points: <span class="gold" id="points">0</span></h3><p>1,000 points = ₦1,000</p></div>
+<div class="card">Daily Check-In<button onclick="earn(50)">Claim +50</button></div>
+<div class="card">Watch Ad<button onclick="earn(20)">Watch +20</button></div>
+<div class="card">Invite Friends<button onclick="earn(100)">Invite +100</button></div>
+<button onclick="alert('Withdraw request saved')">Withdraw to Bank</button></section>
+
+<section id="gift" class="page"><h2>Gift Hub 🎁</h2><p>Creator collect 70%, owner collect 30%</p><div class="grid">
+<div class="card">🌹<h3>Rose</h3><p>10 points</p><button onclick="gift(10)">Send Gift</button></div>
+<div class="card">💎<h3>Diamond</h3><p>100 points</p><button onclick="gift(100)">Send Gift</button></div>
+<div class="card">👑<h3>Gold Crown</h3><p>500 points</p><button onclick="gift(500)">Send Gift</button></div>
+<div class="card">🏎️<h3>Sharp Car</h3><p>5,000 points</p><button onclick="gift(5000)">Send Gift</button></div></div></section>
+
+<section id="more" class="page"><h2>Premium 👑</h2><div class="card"><h3>Premium</h3><p class="price">₦2,500/month • $9.99/month</p><p>No ads, gold badge, earn faster, withdraw faster</p><button onclick="alert('Premium request saved')">Go Premium</button></div>
+<h2>Advertise 🔥</h2><div class="card">Basic ₦5,000<button onclick="ads('Basic')">Boost Reel</button></div><div class="card">Viral ₦7,000<button onclick="ads('Viral')">Boost Reel</button></div><div class="card">Mega ₦15,000<button onclick="ads('Mega')">Boost Reel</button></div>
+<h2>Profile</h2><div class="card"><h3>@YourName</h3><p>Followers 0 • Following 0</p><p>My Reels • My Shop • My Orders</p></div></section>
+
+<nav><span onclick="show('home')">🏠<br>Home</span><span onclick="show('market')">🛍️<br>Market</span><span onclick="show('earn')">💰<br>Earn</span><span onclick="show('gift')">🎁<br>Gift Hub</span><span onclick="show('more')">👑<br>Premium</span></nav>
+<script>
+let points=+localStorage.getItem('points')||0;update();
+function update(){document.getElementById('points').textContent=points;localStorage.setItem('points',points)}
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function earn(n){points+=n;update();alert('+'+n+' points')}
+function gift(n){if(points<n)return alert('Points no reach, go Earn first');points-=n;update();alert('Gift sent 🎁')}
+function buy(){alert('Order saved, seller go message you')}
+function msg(){alert('Seller chat open soon')}
+function ads(x){alert(x+' advert request saved, owner go approve payment')}
+</script></body></html>
