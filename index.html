@@ -1,104 +1,57 @@
-<header><img src="IMG-20261230-WA0060.webp" style="width:150px;background:#fff;border-radius:14px;padding:4px">
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
+<html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sharpreels</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#000;color:#fff;overflow:hidden}
-header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px;background:linear-gradient(#000c,transparent)}
-.logo{font-size:24px;font-weight:900}.logo span{color:#f5c518}
-.topbtn{background:#f5c518;color:#000;border:0;padding:10px 16px;border-radius:30px;font-weight:800}
+header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:12px;background:linear-gradient(#000d,transparent)}
+.logoimg{width:150px;background:#fff;border-radius:14px;padding:4px}
+.topbtn{background:#e11;color:#fff;border:0;padding:11px 16px;border-radius:30px;font-weight:800}
 #feed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory}
 .reel{height:100dvh;scroll-snap-align:start;position:relative}
-.reel video{width:100%;height:100%;object-fit:cover}
+video{width:100%;height:100%;object-fit:cover}
 .info{position:absolute;left:16px;bottom:95px;right:85px;text-shadow:0 2px 8px #000}
-.info p{color:#ddd;line-height:1.4;margin-top:6px}
-.actions{position:absolute;right:14px;bottom:95px;display:grid;gap:16px}
-.actions button{width:54px;height:54px;border-radius:50%;border:0;background:#222c;color:#fff;font-size:24px}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;justify-content:space-around;padding:13px;background:#0a0a0af2;border-top:1px solid #333}
+.actions{position:absolute;right:14px;bottom:95px;display:grid;gap:14px}
+.actions button{width:54px;height:54px;border-radius:50%;border:0;background:#222c;color:#fff;font-size:23px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;justify-content:space-around;padding:13px;background:#0a0a0af2}
 nav button{background:none;border:0;color:#fff;font-weight:700}
 .panel{position:fixed;inset:0;z-index:20;background:#0b0b0b;display:none;flex-direction:column}
 .panel.open{display:flex}
-.panelhead{display:flex;justify-content:space-between;align-items:center;padding:18px;border-bottom:1px solid #333}
+.head{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid #333}
 .close{background:#222;color:#fff;border:0;width:40px;height:40px;border-radius:50%;font-size:20px}
 #chat{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
-.msg{max-width:82%;padding:13px 15px;border-radius:18px;line-height:1.45}
-.ai{background:#1d1d1d;align-self:flex-start}.me{background:#f5c518;color:#000;align-self:flex-end}
-.chatbar{display:flex;gap:10px;padding:14px;border-top:1px solid #333}
-.chatbar input{flex:1;padding:14px;border-radius:30px;border:1px solid #444;background:#161616;color:#fff}
-.chatbar button{background:#f5c518;border:0;padding:0 20px;border-radius:30px;font-weight:800}
-.shopgrid{overflow:auto;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{background:#171717;border:1px solid #2c2c2c;border-radius:18px;overflow:hidden}
-.card img{width:100%;height:170px;object-fit:cover}
+.msg{max-width:82%;padding:13px;border-radius:18px;line-height:1.45}
+.ai{background:#1d1d1d;align-self:flex-start}.me{background:#e11;align-self:flex-end}
+.bar{display:flex;gap:10px;padding:14px}.bar input{flex:1;padding:14px;border-radius:30px;border:1px solid #444;background:#161616;color:#fff}
+.bar button{background:#e11;color:#fff;border:0;padding:0 20px;border-radius:30px;font-weight:800}
+.grid{overflow:auto;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#171717;border-radius:18px;overflow:hidden}.card img{width:100%;height:160px;object-fit:cover}
 .card div{padding:13px}.price{color:#f5c518;font-weight:900;margin:7px 0}
-.buy{width:100%;padding:11px;border:0;border-radius:12px;background:#f5c518;font-weight:800}
-</style>
-</head>
-<body>
-<header><div class="logo">Sharp<span>reels</span></div><button class="topbtn" onclick="openPanel('aiPanel')">✦ Sharp AI</button></header>
+.buy{width:100%;padding:11px;border:0;border-radius:12px;background:#e11;color:#fff;font-weight:800}
+</style></head><body>
+<header><img class="logoimg" src="IMG-20261230-WA0060.webp"><button class="topbtn" onclick="openP('aiP')">✦ Sharp AI</button></header>
 <main id="feed"></main>
-<nav>
-<button onclick="closePanels()">⌂<br>Home</button>
-<button onclick="openPanel('shopPanel')">🛍<br>Shop</button>
-<button onclick="openPanel('aiPanel')">✦<br>AI</button>
-<button onclick="alert('Profile coming next')">●<br>Profile</button>
-</nav>
-
-<section class="panel" id="aiPanel">
-<div class="panelhead"><h2>✦ Sharp AI Sales Assistant</h2><button class="close" onclick="closePanels()">×</button></div>
+<nav><button onclick="closeP()">⌂<br>Home</button><button onclick="openP('shopP')">🛍<br>Shop</button><button onclick="openP('aiP')">✦<br>AI</button><button>●<br>Profile</button></nav>
+<section class="panel" id="aiP"><div class="head"><h2>✦ Sharp AI</h2><button class="close" onclick="closeP()">×</button></div>
 <div id="chat"><div class="msg ai">Welcome to Sharpreels. Tell me wetin you dey find, I go locate am, answer you, and if you agree, I go sell am give you.</div></div>
-<div class="chatbar"><input id="q" placeholder="Ask Sharp AI..." onkeydown="if(event.key=='Enter')ask()"><button onclick="ask()">Send</button></div>
-</section>
-
-<section class="panel" id="shopPanel">
-<div class="panelhead"><h2>Sharpreels Shop</h2><button class="close" onclick="closePanels()">×</button></div>
-<div class="shopgrid" id="shop"></div>
-</section>
-
+<div class="bar"><input id="q" placeholder="Ask Sharp AI..." onkeydown="if(event.key=='Enter')ask()"><button onclick="ask()">Send</button></div></section>
+<section class="panel" id="shopP"><div class="head"><h2>Sharpreels Shop</h2><button class="close" onclick="closeP()">×</button></div><div class="grid" id="shop"></div></section>
 <script>
-const videos=[
-["Sharp moments, real energy.","https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4"],
-["Watch. Learn. Grow.","https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"],
-["Your daily sharp reel.","https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"],
-["Entertainment with purpose.","https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"]
-];
-feed.innerHTML=videos.map(v=>`<section class="reel"><video src="${v[1]}" autoplay muted loop playsinline onclick="this.muted=!this.muted"></video><div class="info"><h2>@sharpreels</h2><p>${v[0]} Tap video for sound.</p></div><div class="actions"><button onclick="this.textContent='❤️'">🤍</button><button onclick="openPanel('aiPanel')">✦</button><button onclick="openPanel('shopPanel')">🛍</button></div></section>`).join('');
-
-const products=[
-{name:"Sharp Hoodie",price:25000,img:"https://picsum.photos/seed/sharp11/500/500",desc:"Premium quality hoodie, available in black."},
-{name:"Premium Cap",price:12000,img:"https://picsum.photos/seed/sharp22/500/500",desc:"Clean mature cap for everyday style."},
-{name:"Creator Kit",price:45000,img:"https://picsum.photos/seed/sharp33/500/500",desc:"For creators who want sharp videos."},
-{name:"Sharp T-Shirt",price:18000,img:"https://picsum.photos/seed/sharp44/500/500",desc:"Premium cotton T-shirt."}
-];
-shop.innerHTML=products.map((p,i)=>`<div class="card"><img src="${p.img}"><div><h3>${p.name}</h3><p class="price">₦${p.price.toLocaleString()}</p><button class="buy" onclick="sellProduct(${i})">Ask AI to Buy</button></div></div>`).join('');
-
-let selected=null,step=0,order={};
-function openPanel(id){closePanels();document.getElementById(id).classList.add('open')}
-function closePanels(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('open'))}
-function addMsg(text,who){chat.innerHTML+=`<div class="msg ${who}">${text}</div>`;chat.scrollTop=chat.scrollHeight}
-function sellProduct(i){selected=products[i];step=1;openPanel('aiPanel');addMsg(`I don locate am for you: <b>${selected.name}</b><br>${selected.desc}<br>Price: <b>₦${selected.price.toLocaleString()}</b><br><br>You agree make I sell am give you? Reply <b>YES</b> or <b>NO</b>.`,'ai')}
-function ask(){
-let text=q.value.trim();if(!text)return;addMsg(text,'me');q.value='';
-let t=text.toLowerCase();
-setTimeout(()=>{
-if(step==1){
- if(t.includes('yes')||t.includes('agree')||t.includes('ok')){step=2;addMsg('Sharp. I go complete the sale for you. Wetin be your full name?','ai')}
- else{step=0;selected=null;addMsg('No wahala. Tell me another product wey you dey find, I go locate am.','ai')}
- return;
-}
-if(step==2){order.name=text;step=3;addMsg(`Thank you ${order.name}. Your phone number?`,'ai');return}
-if(step==3){order.phone=text;step=4;addMsg('Your delivery location? Example: Ikeja, Lagos','ai');return}
-if(step==4){order.location=text;step=0;addMsg(`✅ <b>Order complete</b><br>Product: ${selected.name}<br>Price: ₦${selected.price.toLocaleString()}<br>Name: ${order.name}<br>Phone: ${order.phone}<br>Location: ${order.location}<br><br>Sharpreels go contact you for payment and delivery.`,'ai');return}
-let found=products.find(p=>t.includes(p.name.toLowerCase().split(' ')[1]));
-if(found){sellProduct(products.indexOf(found));return}
-if(t.includes('shop')||t.includes('buy')||t.includes('price'))addMsg('Tell me wetin you wan buy: Hoodie, Cap, Creator Kit, or T-Shirt. I go locate am and sell am give you if you agree.','ai');
-else if(t.includes('hello')||t.includes('hi'))addMsg('Hello, welcome to Sharpreels. Wetin you dey find today?','ai');
-else addMsg('I hear you. Tell me the product name, I go locate am for Sharpreels Shop sharp sharp.','ai');
-},500);
-}
-</script>
-</body>
-</html>
+const vids=[["Sharp moments, real energy.","ForBiggerJoyrides"],["Watch. Earn. Business Zone.","ForBiggerBlazes"],["Your daily sharp reel.","ForBiggerEscapes"],["Entertainment with purpose.","ForBiggerFun"]];
+feed.innerHTML=vids.map(v=>`<section class="reel"><video src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/${v[1]}.mp4" autoplay muted loop playsinline onclick="this.muted=!this.muted"></video><div class="info"><h2>@sharpreels</h2><p>${v[0]} Tap for sound.</p></div><div class="actions"><button onclick="this.textContent='❤️'">🤍</button><button onclick="openP('aiP')">✦</button><button onclick="openP('shopP')">🛍</button></div></section>`).join('');
+const products=[{name:"Sharp Hoodie",price:25000,seed:11,desc:"Premium hoodie, black."},{name:"Premium Cap",price:12000,seed:22,desc:"Clean mature cap."},{name:"Creator Kit",price:45000,seed:33,desc:"For sharp creators."},{name:"Sharp T-Shirt",price:18000,seed:44,desc:"Premium cotton shirt."}];
+shop.innerHTML=products.map((p,i)=>`<div class="card"><img src="https://picsum.photos/seed/sharp${p.seed}/500/500"><div><h3>${p.name}</h3><p class="price">₦${p.price.toLocaleString()}</p><button class="buy" onclick="sell(${i})">Ask AI to Buy</button></div></div>`).join('');
+let sel=null,step=0,order={};
+function openP(id){closeP();document.getElementById(id).classList.add('open')}
+function closeP(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('open'))}
+function add(t,w){chat.innerHTML+=`<div class="msg ${w}">${t}</div>`;chat.scrollTop=chat.scrollHeight}
+function sell(i){sel=products[i];step=1;openP('aiP');add(`I don locate am: <b>${sel.name}</b><br>${sel.desc}<br>Price: <b>₦${sel.price.toLocaleString()}</b><br>You agree make I sell am give you? Reply YES or NO.`,'ai')}
+function ask(){let text=q.value.trim();if(!text)return;add(text,'me');q.value='';let t=text.toLowerCase();setTimeout(()=>{
+if(step==1){if(t.includes('yes')||t.includes('agree')||t.includes('ok')){step=2;add('Sharp. Wetin be your full name?','ai')}else{step=0;add('No wahala. Tell me another product, I go locate am.','ai')}return}
+if(step==2){order.name=text;step=3;add('Your phone number?','ai');return}
+if(step==3){order.phone=text;step=4;add('Your delivery location? Example: Ikeja, Lagos','ai');return}
+if(step==4){step=0;add(`✅ <b>Order complete</b><br>${sel.name}: ₦${sel.price.toLocaleString()}<br>${order.name}<br>${order.phone}<br>${text}<br>Sharpreels go contact you for payment and delivery.`,'ai');return}
+let f=products.find(p=>t.includes(p.name.toLowerCase().split(' ')[1]));if(f)return sell(products.indexOf(f));
+add('Tell me wetin you wan buy: Hoodie, Cap, Creator Kit, or T-Shirt. I go locate am sharp sharp.','ai')},400)}
+</script></body></html>
